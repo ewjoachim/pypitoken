@@ -47,7 +47,7 @@ default-groups = ["tests", "dev"]
 docs = { requires-python = ">=3.13" }
 
 [tool.basedpyright]
-exclude = ["tests", ".venv", "scripts", ".github"]
+exclude = ["tests", ".venv", ".github"]
 typeCheckingMode = "standard"
 
 [tool.ruff]
