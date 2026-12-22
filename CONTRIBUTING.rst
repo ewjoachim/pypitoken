@@ -13,7 +13,7 @@ I want to run the CI checks locally
 
 .. code-block:: console
 
-    $ scripts/tests
+    $ uv run pytest
     $ scripts/lint
     $ scripts/docs
 
