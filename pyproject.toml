@@ -41,7 +41,10 @@ tests = ["pytest", "pytest-cov", "pytest-mock"]
 dev = ["ruff", "basedpyright", "sphinx-lint", "zizmor", "prek"]
 
 [tool.uv]
-default-groups = ["docs", "tests", "dev"]
+default-groups = ["tests", "dev"]
+
+[tool.uv.dependency-groups]
+docs = { requires-python = ">=3.13" }
 
 [tool.basedpyright]
 exclude = ["tests", ".venv", "scripts", ".github"]
