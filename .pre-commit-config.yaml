@@ -49,9 +49,9 @@ repos:
         types_or: [python, pyi]
         require_serial: true
 
-      - id: doc8
-        name: doc8
-        entry: uv run --group dev doc8
+      - id: sphinx-lint
+        name: sphinx-lint
+        entry: uv run --group dev sphinx-lint --enable line-too-long --max-line-length 88
         language: system
         types: [rst]
         require_serial: true

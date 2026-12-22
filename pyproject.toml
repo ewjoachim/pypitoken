@@ -38,7 +38,7 @@ Documentation = "https://pypitoken.readthedocs.io/en/latest/"
 [dependency-groups]
 docs = ["Sphinx", "furo", "sphinx-github-changelog"]
 tests = ["pytest", "pytest-cov", "pytest-mock"]
-dev = ["ruff", "basedpyright", "doc8", "zizmor", "prek"]
+dev = ["ruff", "basedpyright", "sphinx-lint", "zizmor", "prek"]
 
 [tool.uv]
 default-groups = ["docs", "tests", "dev"]
@@ -69,10 +69,6 @@ extend-ignore = [
 
 [tool.ruff.lint.isort]
 required-imports = ["from __future__ import annotations"]
-
-[tool.doc8]
-max-line-length = 88
-ignore-path = "docs/_build,.venv"
 
 [tool.pytest.ini_options]
 addopts = [
