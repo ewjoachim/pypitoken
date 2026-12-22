@@ -38,13 +38,16 @@ Documentation = "https://pypitoken.readthedocs.io/en/latest/"
 [dependency-groups]
 docs = ["Sphinx", "furo", "sphinx-github-changelog"]
 tests = ["pytest", "pytest-cov", "pytest-mock"]
-dev = ["ruff", "basedpyright", "doc8", "zizmor", "prek"]
+dev = ["ruff", "basedpyright", "sphinx-lint", "zizmor", "prek"]
 
 [tool.uv]
-default-groups = ["docs", "tests", "dev"]
+default-groups = ["tests", "dev"]
+
+[tool.uv.dependency-groups]
+docs = { requires-python = ">=3.13" }
 
 [tool.basedpyright]
-exclude = ["tests", ".venv", "scripts", ".github"]
+exclude = ["tests", ".venv", ".github"]
 typeCheckingMode = "standard"
 
 [tool.ruff]
@@ -70,10 +73,6 @@ extend-ignore = [
 [tool.ruff.lint.isort]
 required-imports = ["from __future__ import annotations"]
 
-[tool.doc8]
-max-line-length = 88
-ignore-path = "docs/_build,.venv"
-
 [tool.pytest.ini_options]
 addopts = [
     "-vv",
@@ -86,3 +85,11 @@ filterwarnings = """
     error
 """
 pythonpath = ["."]
+
+[tool.coverage.report]
+exclude_lines = [
+    "raise NotImplementedError",
+    "coverage: exclude",
+    "if TYPE_CHECKING:",
+    '[ ]+\.\.\.$',
+]

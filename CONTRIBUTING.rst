@@ -13,9 +13,6 @@ I want to run the CI checks locally
 
 .. code-block:: console
 
-    $ scripts/tests
-    $ scripts/lint
-    $ scripts/docs
-
-Please inspect those scripts, you'll see that they are very short. You're free to
-use the command they describe directly, there's nothing wrong in that.
+    $ uv run pytest
+    $ uv run prek run --all-files
+    $ uv run --group docs sphinx-build -EW docs docs/_build/html
